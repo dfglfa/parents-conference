@@ -31,9 +31,12 @@ $isLimitReached = count($invitations) >= $invitationLimit;
 <div class='container invitations'>
   <h1>Einladungen</h1>
   <div>
-    <?php if (count($invitations) == 0): ?>
-      Du hast noch keine Einladungen verschickt.
-    <?php else: ?>
+    <div class="alert alert-info">
+      Du hast bisher
+      <?php echo count($invitations) == 1 ? "eine Einladung" : count($invitations) . " Einladungen"; ?>
+      verschickt (bis zu <?php echo $event->getEarlyAccessLimit(); ?> Einladungen möglich).
+    </div>
+    <?php if (count($invitations) > 0): ?>
       <table class="table invitation-table">
         <tr>
           <th>
